@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>FocusFlow — jouw persoonlijke studie-assistent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FocusFlow startpagina">
+        <span class="brand-mark">F</span><span>FocusFlow</span>
+      </a>
+      <p class="side-label">WERKRUIMTE</p>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>◫</span> Overzicht</button>
+        <button class="nav-item" data-view="tasks"><span>☑</span> Mijn taken</button>
+        <button class="nav-item" data-view="exams"><span>▤</span> Examens & vakken</button>
+        <button class="nav-item" data-view="commitments"><span>◷</span> Werk & afspraken</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <span class="tip-icon">✦</span>
+          <strong>Kleine stappen tellen.</strong>
+          <p>Focus op wat vandaag het meeste verschil maakt.</p>
+        </div>
+        <div class="profile"><div class="avatar">J</div><div><strong>Mijn FocusFlow</strong><small>Persoonlijke ruimte</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">JOUW PERSOONLIJKE ASSISTENT</p><h1 id="page-title">Goed bezig. Wat vraagt vandaag aandacht?</h1></div>
+        <button class="primary-button" id="quick-add">＋ Nieuwe taak</button>
+      </header>
+
+      <section id="dashboard-view" class="view">
+        <div class="welcome-row">
+          <div><p class="muted">FOCUS VOOR VANDAAG</p><h2>Maak ruimte voor wat belangrijk is.</h2><p class="muted">FocusFlow helpt je kiezen — zonder je dag vol te plannen.</p></div>
+          <div class="date-pill" id="date-pill">Vandaag</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">▤</span><p>Eerstvolgende examen</p><h3 id="next-exam">Nog geen examen</h3><small id="next-exam-sub">Voeg je examens toe</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><p>Afgewerkte taken</p><h3 id="done-count">0</h3><small>In totaal afgerond</small></article>
+          <article class="stat-card"><span class="stat-icon orange">◷</span><p>Openstaande taken</p><h3 id="open-count">0</h3><small>Inclusief school en privé</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel priority-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SLIMME FOCUS</p><h2>Dit verdient je aandacht</h2></div><span class="sparkle">✦</span></div>
+            <p class="muted small">Prioriteiten op basis van deadline, belang en type activiteit.</p>
+            <div id="priority-list" class="priority-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">BINNENKORT</p><h2>Wat komt eraan?</h2></div><button class="text-button" data-go="tasks">Alles bekijken →</button></div>
+            <div id="upcoming-list" class="upcoming-list"></div>
+          </section>
+        </div>
+        <section class="panel assistant-note">
+          <div class="assistant-avatar">✦</div><div><strong>FocusFlow-tip</strong><p id="assistant-tip">Voeg een examen, taak of werkmoment toe. Dan help ik je bepalen wat eerst komt.</p></div>
+        </section>
+      </section>
+
+      <section id="tasks-view" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">JOUW ACTIELIJST</p><h2>Mijn taken</h2><p class="muted">School, werk en persoonlijke zaken op één plek.</p></div><button class="primary-button" id="add-task">＋ Taak toevoegen</button></div>
+        <div class="filter-row"><button class="filter active" data-filter="all">Alles</button><button class="filter" data-filter="open">Openstaand</button><button class="filter" data-filter="done">Afgerond</button></div>
+        <div id="all-tasks" class="task-list"></div>
+      </section>
+
+      <section id="exams-view" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">SCHOOL & STUDIE</p><h2>Examens & vakken</h2><p class="muted">Bewaar je examendata en volg je leerstof per vak op.</p></div><button class="primary-button" id="add-exam">＋ Examen toevoegen</button></div>
+        <div id="exam-list" class="exam-grid"></div>
+      </section>
+
+      <section id="commitments-view" class="view hidden">
+        <div class="section-intro"><div><p class="eyebrow">BUITEN DE STUDIE</p><h2>Werk & afspraken</h2><p class="muted">Hou rekening met je andere verplichtingen.</p></div><button class="primary-button" id="add-commitment">＋ Moment toevoegen</button></div>
+        <div id="commitment-list" class="task-list"></div>
+      </section>
+      <footer>FocusFlow <span>•</span> Jouw persoonlijke ruimte. Je gegevens worden op dit toestel bewaard.</footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">NIEUWE ACTIE</p><h2>Taak toevoegen</h2></div><button type="button" class="close-button" data-close>×</button></div>
+      <label>Titel<input name="title" required maxlength="90" placeholder="Bijv. Hoofdstuk 3 herhalen"></label>
+      <div class="form-row"><label>Type<select name="category"><option value="school">School</option><option value="work">Werk</option><option value="personal">Privé</option></select></label><label>Deadline<input name="due" type="date"></label></div>
+      <div class="form-row"><label>Belang<select name="importance"><option value="3">Hoog</option><option value="2" selected>Normaal</option><option value="1">Laag</option></select></label><label>Geschatte tijd<select name="duration"><option value="15">15 minuten</option><option value="30" selected>30 minuten</option><option value="60">1 uur</option><option value="90">1,5 uur</option><option value="120">2 uur</option></select></label></div>
+      <label>Extra notitie<textarea name="notes" rows="2" placeholder="Wat moet je precies doen?"></textarea></label>
+      <button class="primary-button full" type="submit">Taak bewaren</button>
+    </form>
+  </dialog>
+
+  <dialog id="exam-dialog" class="modal">
+    <form id="exam-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">SCHOOL & STUDIE</p><h2>Examen toevoegen</h2></div><button type="button" class="close-button" data-close>×</button></div>
+      <label>Vak<input name="subject" required placeholder="Bijv. Wiskunde"></label>
+      <div class="form-row"><label>Examendatum<input name="date" type="date" required></label><label>Belang<select name="importance"><option value="3">Hoog</option><option value="2" selected>Normaal</option><option value="1">Laag</option></select></label></div>
+      <label>Leerstof / hoofdstukken<textarea name="chapters" rows="3" placeholder="Hoofdstuk 1, 2 en 3"></textarea></label>
+      <button class="primary-button full" type="submit">Examen bewaren</button>
+    </form>
+  </dialog>
+
+  <dialog id="commitment-dialog" class="modal">
+    <form id="commitment-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">WERK & PRIVÉ</p><h2>Moment toevoegen</h2></div><button type="button" class="close-button" data-close>×</button></div>
+      <label>Omschrijving<input name="title" required placeholder="Bijv. Werkshift"></label>
+      <div class="form-row"><label>Datum<input name="date" type="date" required></label><label>Type<select name="category"><option value="work">Werk</option><option value="personal">Privé / afspraak</option></select></label></div>
+      <div class="form-row"><label>Van<input name="start" type="time"></label><label>Tot<input name="end" type="time"></label></div>
+      <button class="primary-button full" type="submit">Moment bewaren</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
